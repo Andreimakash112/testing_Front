@@ -1,0 +1,7 @@
+.Admin{
+    width: 100%;
+   height: calc(100vh - 80px - 60px);
+    background-color: rgb(215, 233, 233);
+    display: block;
+    justify-content: center;
+}

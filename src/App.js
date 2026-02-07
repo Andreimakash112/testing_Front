@@ -1,23 +1,39 @@
-import logo from './logo.svg';
+import React,{useState} from 'react';
 import './App.css';
+import Header from './components/Header';
+import Nav from './components/Nav';
+import Footer from './components/Footer';
+import Main from './views/Main';
+import Reg from './views/Reg';
+import Log from './views/Log';
+import Mess from './views/Mess';
+import Admin from './views/Admin';
 
 function App() {
+
+const [page,setPage]=useState('Main')
+const Pages ={
+
+  Main:<Main  setPage ={setPage}/>,
+  Reg:<Reg/>,
+  Admin:<Admin/>,
+  Log:<Log setPage ={setPage} />,
+  Mess:<Mess/>
+
+}
+
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+<Header  />
+<Nav  setPage ={setPage}/>
+{Pages[page]}
+<Footer/>
+
+
+
+     
     </div>
   );
 }

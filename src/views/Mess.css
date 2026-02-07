@@ -1,0 +1,154 @@
+/* Основной стиль страницы */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.Mess {
+  width: 100%;
+  min-height: calc(100vh - 80px - 60px);
+  background-color: #f0faff; /* Светлый голубой фон */
+  display: flex;
+  flex-direction: column; /* Чтобы вертикальная ориентация работала и на больших экранах */
+  justify-content: center;
+  align-items: center;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #4a4a4a;
+  font-size: 24px;
+}
+
+/* Форма подачи заявления */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+/* Поля ввода */
+input[type=text], textarea, .Select-control, .DatePicker__input {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+  font-size: 16px;
+}
+
+input[type=text]:focus, textarea:focus, .Select-control:focus, .DatePicker__input:focus {
+  border-color: #ff5c5c;
+  box-shadow: 0 0 5px rgba(255, 92, 92, 0.5);
+}
+
+/* Кнопка отправки */
+button {
+  cursor: pointer;
+  width: 100%;
+  height: 40px;
+  background-color: #ff5c5c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background-color: #cc4b4b;
+}
+
+/* Блоки с заявлениями */
+.statement-block {
+  width: 100%; /* Всегда полная ширина контейнера */
+  max-width: 600px; /* Ограничение ширины для крупных экранов */
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.statement-header {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.statement-body {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.statement-info {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.statement-status {
+  float: right;
+  font-size: 14px;
+  color: green;
+}
+
+.clearfix::after {
+  content: '';
+  clear: both;
+  display: table;
+}
+
+/* Мобильная версия */
+@media only screen and (max-width: 600px) {
+  form {
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  input, select, button {
+    font-size: 14px;
+  }
+
+  .statement-block {
+    padding: 15px;
+  }
+
+  .statement-header {
+    font-size: 16px;
+  }
+
+  .statement-body {
+    font-size: 14px;
+  }
+
+  .statement-info {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,46 @@
+.Nav {
+    width: 100%;
+    min-height: 20px; /* минимальное значение высоты */
+    max-height: 40vh; /* ограничим максимальную высоту до полного пространства экрана */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Центрируем содержимое по вертикали */
+   /* overflow-y: hidden;  Скрываем лишнее содержание по высоте */
+}
+
+.Nav ul {
+    width: 100%; /* занимаем всю ширину родительского контейнера */
+    height: 100%; /* растём по высоте вместе с родителем */
+    display: flex;
+    justify-content: center;
+    padding: 0; /* Удаляем внутренние отступы по умолчанию */
+    margin: 0; /* Удаляем внешние отступы по умолчанию */
+    flex-wrap: wrap; /* разрешаем перенос строк при малой ширине */
+}
+
+.Nav li {
+    width:100px; /* равные кнопки для трёх пунктов меню */
+    height: 40px; /* фиксированная высота кнопок */
+    margin: 5px; /* маленькие отступы вокруг каждой кнопки */
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #00FFFF;
+    color: #000;
+    list-style: none;
+    text-align: center; /* Центр текста по горизонтали */
+    line-height: 40px; /* Выравниваем текст по центру кнопки */
+}
+
+
+@media screen and (max-width: 412px) {
+    .Nav ul {
+        flex-direction: column; /* располагаем элементы вертикально */
+        align-items: center; /* позволяем кнопкам занимать всю ширину */
+    }
+
+    .Nav li {
+        width: 70%; /* каждая кнопка займёт всю ширину */
+        height: 40px; /* высота кнопок остаётся неизменной */
+        margin-bottom: 10px; /* промежуток между кнопками */
+    }
+}
